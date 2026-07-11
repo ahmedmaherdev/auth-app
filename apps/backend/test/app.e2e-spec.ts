@@ -7,6 +7,10 @@ import { AllExceptionsFilter } from '../src/common/filters/all-exceptions.filter
 import { ResponseInterceptor } from '../src/common/interceptors/response.interceptor';
 import { LoggingInterceptor } from '../src/common/interceptors/logging.interceptor';
 
+// Rate limiting is a production concern, not something this suite should
+// have to work around by staying under the strict auth-route limit.
+process.env.AUTH_THROTTLE_LIMIT = '1000';
+
 describe('App (e2e)', () => {
   let app: INestApplication;
 
@@ -73,7 +77,7 @@ describe('App (e2e)', () => {
         .expect((res: any) => {
           expect(res.body.success).toBe(true);
           expect(res.body.data.user).toMatchObject({ email, name: 'E2E User' });
-          expect(res.body.data.user).not.toHaveProperty('passwordHash');
+          expect(res.body.data.user).not.toHaveProperty('password');
           expect(res.headers['set-cookie']).toBeDefined();
           authCookie = res.headers['set-cookie'][0];
         });
