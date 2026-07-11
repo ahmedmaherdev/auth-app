@@ -1,7 +1,7 @@
 {
   "name": "apartment-listing-monorepo",
   "private": true,
-  "version": "0.1.0",
+  "version": "1.0.0",
   "description": "Apartment Listing App (Nest.js backend, Next.js frontend)",
   "workspaces": [
     "apps/backend",
