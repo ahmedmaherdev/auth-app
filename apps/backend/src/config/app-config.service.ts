@@ -16,6 +16,10 @@ export class AppConfigService {
   readonly bcryptSaltRounds: number;
   readonly authCookieName: string;
   readonly cookieSameSite: SameSite;
+  readonly throttleTtlMs: number;
+  readonly throttleLimit: number;
+  readonly authThrottleTtlMs: number;
+  readonly authThrottleLimit: number;
 
   constructor(private readonly configService: ConfigService) {
     this.nodeEnv = this.configService.get<string>('NODE_ENV', 'development');
@@ -36,6 +40,15 @@ export class AppConfigService {
     this.bcryptSaltRounds = Number(this.configService.get<string>('BCRYPT_SALT_ROUNDS', '10'));
     this.authCookieName = this.configService.get<string>('AUTH_COOKIE_NAME', 'access_token');
     this.cookieSameSite = this.configService.get<SameSite>('COOKIE_SAME_SITE', 'lax');
+    // Lenient API-wide default, applied to every route.
+    this.throttleTtlMs = Number(this.configService.get<string>('THROTTLE_TTL_MS', '60000'));
+    this.throttleLimit = Number(this.configService.get<string>('THROTTLE_LIMIT', '100'));
+    // Stricter limit applied only to sign-up/sign-in, since those are the
+    // brute-force/credential-stuffing targets.
+    this.authThrottleTtlMs = Number(
+      this.configService.get<string>('AUTH_THROTTLE_TTL_MS', '60000'),
+    );
+    this.authThrottleLimit = Number(this.configService.get<string>('AUTH_THROTTLE_LIMIT', '5'));
   }
 
   get isProduction(): boolean {

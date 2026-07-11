@@ -92,4 +92,6 @@ Field rules (enforced on both frontend and backend):
 - **Name**: minimum 3 characters
 - **Password**: minimum 8 characters, at least one letter, one number, one special character
 
+Requests are rate limited (a lenient API-wide default plus a stricter per-IP limit on `/auth/signup` and `/auth/signin`); exceeding a limit returns `429`. Limits are configurable via the `THROTTLE_*` / `AUTH_THROTTLE_*` env vars.
+
 See `AI.md` for notes on how AI assistance was used to build this.
