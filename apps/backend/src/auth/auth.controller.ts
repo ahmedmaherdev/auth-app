@@ -1,5 +1,6 @@
 import { Body, Controller, Get, HttpCode, HttpStatus, Post, Res, UseGuards } from '@nestjs/common';
 import { ApiBearerAuth, ApiOkResponse, ApiOperation, ApiTags } from '@nestjs/swagger';
+import { SkipThrottle } from '@nestjs/throttler';
 import { Response } from 'express';
 
 import { CONTROLLERS } from '../common/routes';
@@ -38,6 +39,7 @@ export class AuthController {
 
   @Post(CONTROLLERS.AUTH.endpoints.logout)
   @HttpCode(HttpStatus.OK)
+  @SkipThrottle({ auth: true })
   @ApiOperation({ summary: 'Clear the session cookie' })
   logout(@Res({ passthrough: true }) res: Response) {
     res.clearCookie(this.appConfig.authCookieName);
@@ -46,6 +48,7 @@ export class AuthController {
 
   @Get(CONTROLLERS.AUTH.endpoints.me)
   @UseGuards(JwtAuthGuard)
+  @SkipThrottle({ auth: true })
   @ApiBearerAuth()
   @ApiOperation({ summary: 'Get the current authenticated user (protected)' })
   @ApiOkResponse({ description: 'Current user profile' })

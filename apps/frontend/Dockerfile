@@ -1,10 +1,9 @@
-# Use the official Node.js 18 image as base
-FROM node:18-alpine AS base
+# Debian slim (glibc), not Alpine (musl) — Tailwind v4's @tailwindcss/oxide native
+# binding has known npm optional-dependency resolution issues on musl.
+FROM node:20-slim AS base
 
 # Install dependencies only when needed
 FROM base AS deps
-# Check https://github.com/nodejs/docker-node/tree/b4117f9333da4138b03a546ec926ef50a31506c3#datalayer-caching-recommendations for more details.
-RUN apk add --no-cache libc6-compat
 WORKDIR /app
 
 # Install dependencies based on the preferred package manager
